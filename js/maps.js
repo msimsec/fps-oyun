@@ -128,7 +128,7 @@ function addWall(x, y, z, w, h, d, material) {
 }
 
 function buildMap(id) {
-    if (!MAPS[id]) id = 'depot';
+    if (!own(MAPS, id)) id = 'depot';
     if (mapGroup) {
         scene.remove(mapGroup);
         mapGroup.traverse(o => { if (o.geometry) o.geometry.dispose(); });

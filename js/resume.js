@@ -15,7 +15,7 @@ const ammoOut = (v) => (v === Infinity ? null : v);           // JSON'da Infinit
 function loadRunSnapshot() {
     let o = null;
     try { o = JSON.parse(localStorage.getItem(RUN_KEY)); } catch (e) {}
-    if (!o || o.v !== 1 || !MAPS[o.map] || !DIFFICULTIES.includes(o.game) || !o.wave || !o.player) return null;
+    if (!o || o.v !== 1 || !MAP_IDS.includes(o.map) || !DIFFICULTIES.includes(o.game) || !o.wave || !o.player) return null;
     return o;
 }
 
@@ -110,15 +110,15 @@ function resumeRun() {
     player.grenades = Math.min(CFG.grenadeMax, Math.max(0, Math.floor(finite(P.grenades))));
     player.platform = Math.floor(finite(P.platform));
     Object.entries(s.arsenal || {}).forEach(([id, v]) => {
-        if (!WEAPONS[id] || !player.arsenal[id] || !Array.isArray(v)) return;
+        if (!own(WEAPONS, id) || !own(player.arsenal, id) || !Array.isArray(v)) return;
         const inf = WEAPONS[id].startPool === Infinity;
         player.arsenal[id].ammo = v[0] === null ? magSize(id) : Math.min(magSize(id), Math.max(0, Math.floor(finite(v[0]))));
         player.arsenal[id].pool = inf ? Infinity : Math.max(0, Math.floor(finite(v[1])));
     });
-    if (WEAPONS[P.weapon] && player.ownedWeapons[P.weapon]) showWeapon(P.weapon);
+    if (own(WEAPONS, P.weapon) && player.ownedWeapons[P.weapon] === true && !weaponEmpty(P.weapon)) showWeapon(P.weapon);
 
     const W = s.wave;
-    wave.num = Math.max(0, Math.floor(finite(W.num)));
+    wave.num = Math.min(1000, Math.max(0, Math.floor(finite(W.num))));
     wave.toSpawn = Math.max(0, Math.floor(finite(W.toSpawn)));
     wave.breakTimer = Math.max(0, finite(W.breakTimer, 2));
     wave.inBreak = !!W.inBreak;
@@ -141,14 +141,14 @@ function resumeRun() {
 
     // Sahadaki düşmanlar: tipi, konumu, canı, hızı ve yetenekleriyle
     (s.enemies || []).slice(0, 40).forEach(r => {
-        if (!Array.isArray(r) || !ENEMY_TYPES[r[0]]) return;
+        if (!Array.isArray(r) || !own(ENEMY_TYPES, r[0])) return;
         const [type, ex, ey, ez, h, mh, sp, skills] = r;
         if (![ex, ey, ez, h, mh].every(Number.isFinite) || h <= 0) return;
         const e = new HumanoidEnemy(ex, ez, false, 1, 1, type);
         e.group.position.y = ey;
-        e.maxHealth = Math.max(1, mh);
+        e.maxHealth = Math.min(e.maxHealth * 20, Math.max(1, mh));   // bozuk kayıttaki uçuk değerler sınırlanır
         e.health = Math.min(e.maxHealth, h);
-        if (Number.isFinite(sp) && sp > 0) e.speed = sp;
+        if (Number.isFinite(sp) && sp > 0) e.speed = Math.min(e.speed * 2, sp);   // çok hızlı düşman duvardan geçebilirdi
         e.skills = {};
         (Array.isArray(skills) ? skills : []).forEach(k => { if (ENEMY_SKILLS.some(q => q.id === k)) e.skills[k] = true; });
         e.shootTimer = e.nextFireDelay();
@@ -163,10 +163,10 @@ function resumeRun() {
     });
     // Yerdeki eşyalar
     (s.drops || []).slice(0, 15).forEach(r => {
-        if (!Array.isArray(r) || !DROP_TYPES[r[0]]) return;
+        if (!Array.isArray(r) || !own(DROP_TYPES, r[0])) return;
         const [type, weapon, , dx, dy, dz, life] = r;
         if (![dx, dy, dz].every(Number.isFinite)) return;
-        if (type === 'ammo' && !(AMMO_INFO[weapon] && player.ownedWeapons[weapon])) return;
+        if (type === 'ammo' && !(own(AMMO_INFO, weapon) && player.ownedWeapons[weapon] === true)) return;
         spawnDrop(type, dx, dy, dz, weapon);
         if (Number.isFinite(life)) drops[drops.length - 1].life = Math.max(1, Math.min(CFG.dropLife, life));
     });

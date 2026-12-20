@@ -113,7 +113,7 @@ let recordsMap = null;          // rekor ekranında gösterilen bölüm
 
 function openRecords(from, mapId) {
     recordsReturn = from;
-    recordsMap = MAPS[mapId] ? mapId : (recordsMap || settings.map);
+    recordsMap = own(MAPS, mapId) ? mapId : (recordsMap || settings.map);
     state = 'records';
     showScreen('recordsScreen');
     $('recordsPlayer').textContent = currentProfile() ? currentProfile().name : '-';

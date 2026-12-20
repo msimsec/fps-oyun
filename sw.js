@@ -7,7 +7,7 @@
 //  yayınlanınca hemen gelir. Önbellek adı sürüm anahtarıyla (?v=) değişir; eski önbellek silinir.
 //  Her yayında VERSION, index.html'deki ?v= değeriyle aynı olmalı.
 // =====================================================================
-const VERSION = '20261122a';
+const VERSION = '20261220a';
 const CACHE = 'fps-oyun-' + VERSION;
 const FILES = [
     './',
@@ -60,10 +60,17 @@ self.addEventListener('fetch', (e) => {
     const req = e.request;
     if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
     if (req.mode === 'navigate') {
-        // Sayfa: önce internet (yeni sürüm hemen gelsin), yoksa önbellekteki sayfa
+        // Sayfa: önce internet (yeni sürüm hemen gelsin), yoksa önbellekteki sayfa.
+        // Önbellekteki oyun sayfası YALNIZCA oyunun kendi sayfası (kök ya da index.html) başarıyla
+        // gelince güncellenir: kapsam içinde açılan başka bir sayfa (README, yanlış adres, 404) onun
+        // yerine yazılırsa internetsiz açılışta oyun yerine o sayfa çıkardı.
+        const path = new URL(req.url).pathname, scope = new URL(self.registration.scope).pathname;
+        const isApp = path === scope || path === scope + 'index.html';
         e.respondWith(fetch(req).then(res => {
-            const copy = res.clone();
-            caches.open(CACHE).then(c => c.put('index.html', copy));
+            if (isApp && res.ok && res.type === 'basic') {
+                const copy = res.clone();
+                caches.open(CACHE).then(c => c.put('index.html', copy));
+            }
             return res;
         }).catch(() => caches.match('index.html').then(r => r || caches.match('./'))));
         return;

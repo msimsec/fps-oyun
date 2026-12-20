@@ -118,7 +118,7 @@ Kafa vuruşu her silahta 2 kat hasar verir. Mağazadaki "Silah Hasarı" yükselt
 | Başarım | Koşul | Ödül |
 |---|---|---|
 | İlk Kan | İlk düşmanını vur | 25 |
-| Kafa Avcısı | Tek elde 10 kafa vuruşu | 150 |
+| Kafa Avcısı | Tek elde 10 kafa vuruşu yap | 150 |
 | Hayatta Kalan | 5. dalgaya ulaş | 150 |
 | Dalga Ustası | 10. dalgaya ulaş | 400 |
 | Demir Yürek | Zor seviyede 5. dalgaya ulaş | 300 |
@@ -127,7 +127,7 @@ Kafa vuruşu her silahta 2 kat hasar verir. Mağazadaki "Silah Hasarı" yükselt
 | Toplayıcı | Tek elde yerden 10 eşya topla | 150 |
 | Düellocu | Bir düello kazan | 150 |
 | Şampiyon | Zor seviyede düello kazan | 400 |
-| Şimşek | Düelloyu 30 sn'den kısa sürede kazan | 250 |
+| Şimşek | Düelloyu 30 saniyeden kısa sürede kazan | 250 |
 | Tek Kişilik Ordu | Toplam 250 düşman vur | 300 |
 | Gezgin | Her bölümde 3. dalgaya ulaş | 300 |
 
@@ -194,6 +194,14 @@ python3 -m http.server 8000
 
 - **Arena modu (herkes herkese karşı, botlar ölünce yeniden doğar, öldürme sınırı/süre):** Şimdilik yapılmadı; dalga ve düello odaklı oyun mantığımıza ters. Oyun tamamen Quake 3 tarzı bir arena oyununa dönüşürse yeniden düşünülecek.
 - Online skor tablosu (sunucu ve hile koruması gerektirir), Valorant tarzı el başı kredi ekonomisi ve hazır karakter modelleri (GLB) de sonraya bırakıldı.
+
+## Güvenlik
+
+- **Yalnızca kendi dosyaları:** Oyun dışarıdan hiçbir script, yazı tipi ya da veri yüklemez; Three.js yerel kopyadır (resmî 0.128.0 sürümüyle aynı dosya, bilinen açığı yok). Sayfadaki İçerik Güvenliği Politikası (CSP) dış script ve bağlantıları, `eval`'i, eklentileri ve form gönderimini engeller.
+- **Kullanıcı yazıları HTML olarak işlenmez:** Oyuncu adları gibi kullanıcının yazdıkları ekrana düz metin olarak yazılır.
+- **Bozuk ya da elle değiştirilmiş kayıtlar oyunu çökertmez:** Tarayıcıdaki kayıtlardan okunan her değer denetlenir, sınırlanır; tanımsız adlar (`__proto__` gibi) yok sayılır.
+- **İnternetsiz açılış (servis çalışanı):** Yalnızca oyunun kendi sayfasını ve dosyalarını saklar; başka bir sayfa açılması saklanan oyunun yerine geçmez.
+- **Parola:** Aynı bilgisayarı paylaşanlar için basit bir kilittir. Kayıtlar tarayıcıda durduğu için tarayıcıya erişen biri kayıtları değiştirebilir. Bu parolayı başka bir yerde (e-posta, banka) kullanma.
 
 ## Kayıtlar
 
