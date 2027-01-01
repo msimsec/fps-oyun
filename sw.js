@@ -7,7 +7,7 @@
 //  yayınlanınca hemen gelir. Önbellek adı sürüm anahtarıyla (?v=) değişir; eski önbellek silinir.
 //  Her yayında VERSION, index.html'deki ?v= değeriyle aynı olmalı.
 // =====================================================================
-const VERSION = '20261220a';
+const VERSION = '20270101a';
 const CACHE = 'fps-oyun-' + VERSION;
 const FILES = [
     './',
@@ -43,6 +43,7 @@ const FILES = [
     'js/shop.js?v=' + VERSION,
     'js/settings.js?v=' + VERSION,
     'js/help.js?v=' + VERSION,
+    'js/sync.js?v=' + VERSION,
     'js/main.js?v=' + VERSION,
 ];
 

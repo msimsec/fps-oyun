@@ -11,6 +11,7 @@ const HELP_SECTIONS = [
         `Her oyuncunun altını, silahları, skinleri, yükseltmeleri, rekorları, başarımları ve ayarları ayrı tutulur (en fazla ${MAX_PROFILES} oyuncu).`,
         'Kayıtlar yalnızca bu tarayıcıda saklanır; başka bir bilgisayara ya da tarayıcıya taşınmaz. Parolanı unutursan geri getirilemez.',
         'Altın, silahlar, yükseltmeler, skinler, başarımlar ve ayarlar anında kaydedilir. Tarayıcıyı ya da sekmeyi oyunun ortasında kapatsan bile o elin skoru ve ulaştığın dalga rekorlara yazılır.',
+        'Oyunu aynı oyuncuyla iki sekmede açarsan kayıtlar sekmeler arasında eşitlenir: bir sekmede aldığın silah, yükseltme ya da kırdığın rekor öbür sekmede de görünür ve kaybolmaz.',
         'Yarım kalan dalga eli de kaydedilir (birkaç saniyede bir, ana menüye dönünce ve tarayıcıyı kapatınca). Ana menüde yeşil DEVAM ET ▶ butonu çıkar; altında bölüm, zorluk, dalga ve skor yazar.',
         'DEVAM ET eli kaldığın yerden sürdürür: aynı bölüm ve zorluk, aynı dalga, canın, kalkanın, skorun, cephanen, bomban, konumun, sahadaki düşmanlar ve yerdeki eşyalar geri gelir.',
         'Yarım kalan elin varken OYUNA BAŞLA\'ya basarsan önce sorulur; yeni el başlatırsan eski kayıt silinir. El bitince (canın sıfırlanınca) kayıt da silinir. Düello kaydedilmez.',

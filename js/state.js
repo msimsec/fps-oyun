@@ -21,13 +21,18 @@ const player = {
     platform: 0                     // Space: oyuncunun son durduğu platform
 };
 
+// Son yazılan/okunan kayıt: başka sekmenin yazdığı kayıtla birleştirirken bu sekmenin farkı buna göre bulunur (sync.js)
+let syncedSave = save;
+
 function saveGameData() {
-    writeSave({
+    syncedSave = {
         gold: player.gold, damage: player.damage, maxAmmo: player.maxAmmo,
         hasShield: player.hasShield,
         activeSkin: player.activeSkin, unlockedSkins: player.unlockedSkins, upgrades: player.upgrades,
         weapons: Object.fromEntries(BUY_WEAPONS.map(id => [id, player.ownedWeapons[id] === true]))
-    });
+    };
+    writeSave(syncedSave);
+    syncedSave = sanitizeSave(JSON.parse(JSON.stringify(syncedSave)));   // bellekteki nesnelerden bağımsız kopya
 }
 
 // state: 'menu' | 'starting' | 'playing' | 'paused' | 'shop' | 'settings' | 'records' | 'profiles' | 'over'
