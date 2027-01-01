@@ -65,7 +65,8 @@ class HumanoidEnemy {
     // hpMul / speedMul: dalga ilerledikçe düşmanlar güçlenir; typeId: ENEMY_TYPES anahtarı
     constructor(x, z, isDuel = false, hpMul = 1, speedMul = 1, typeId = 'grunt') {
         this.isDuel = isDuel;
-        this.type = isDuel ? null : ENEMY_TYPES[typeId] || ENEMY_TYPES.grunt;
+        if (!isDuel && !own(ENEMY_TYPES, typeId)) typeId = 'grunt';
+        this.type = isDuel ? null : ENEMY_TYPES[typeId];
         this.typeId = isDuel ? 'duel' : typeId;
         this.scale = isDuel ? CFG.enemyScale : this.type.scale;
         this.radius = 0.6 * this.scale / CFG.enemyScale;   // iri düşmanlar duvara daha erken değer

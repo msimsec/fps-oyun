@@ -448,8 +448,8 @@ const AMMO_INFO = {
 // Hangi silahın cephanesi düşsün: yalnızca sahip olunanlar; elindeki silahın yedeği azsa
 // ya da bir silahın mermisi hiç kalmadıysa onun düşme ihtimali artar
 // Silahın cephanesinin adı (gösterge ve bildirimlerde): OK, SAÇMA, ROKET, ŞARJ, ENERJİ; yoksa MERMİ
-const ammoUnit = (id) => (AMMO_INFO[id] ? AMMO_INFO[id].unit : 'MERMİ');
-const ammoWord = (id) => (AMMO_INFO[id] ? AMMO_INFO[id].word : 'mermi');
+const ammoUnit = (id) => (own(AMMO_INFO, id) ? AMMO_INFO[id].unit : 'MERMİ');
+const ammoWord = (id) => (own(AMMO_INFO, id) ? AMMO_INFO[id].word : 'mermi');
 
 function pickAmmoWeapon() {
     const opts = Object.keys(AMMO_INFO).filter(id => player.ownedWeapons[id] && player.arsenal[id]);
@@ -591,7 +591,8 @@ function freeDropSpot(x, y, z) {
 }
 
 function spawnDrop(type, x, y, z, weapon = null) {
-    if (type === 'ammo' && !AMMO_INFO[weapon]) weapon = 'crossbow';
+    if (!own(DROP_TYPES, type)) return;
+    if (type === 'ammo' && !own(AMMO_INFO, weapon)) weapon = 'crossbow';
     ({ x, z } = freeDropSpot(x, y, z));
     const info = type === 'ammo' ? AMMO_INFO[weapon] : null;
     const amount = info ? info.amount() : 0;
@@ -635,7 +636,7 @@ function applyDrop(type, weapon, amount) {
     switch (type) {
         case 'ammo': {
             const a = player.arsenal[weapon];
-            if (!a || !AMMO_INFO[weapon]) return false;
+            if (!own(AMMO_INFO, weapon) || !own(player.arsenal, weapon)) return false;
             a.pool += amount;
             addKillFeed(`${AMMO_INFO[weapon].icon} +${amount} ${AMMO_INFO[weapon].word} (${WEAPONS[weapon].name}) → ${a.ammo}/${a.pool}`, false);
             if (weapon === player.weapon) flashClass('ammoHud', 'gain', 700);   // elindeki silahsa mermi göstergesi yeşil yanar

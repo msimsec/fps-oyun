@@ -340,14 +340,14 @@ function arenaRestore(s) {
     }
     if (powerSpot && Array.isArray(s.power)) {
         const [timer, kind] = s.power;
-        if (POWERUPS[kind]) {
+        if (own(POWERUPS, kind)) {
             powerSpot.kind = kind; powerSpot.timer = 0;
             const c = POWERUPS[kind].color;
             powerSpot.item.material.color.setHex(c); powerSpot.item.material.emissive.setHex(c);
             powerSpot.item.visible = true;
         } else if (Number.isFinite(timer)) powerSpot.timer = Math.max(0, Math.min(POWER_RESPAWN, timer));
     }
-    if (Array.isArray(s.active) && POWERUPS[s.active[0]] && Number.isFinite(s.active[1]) && s.active[1] > 0) {
+    if (Array.isArray(s.active) && own(POWERUPS, s.active[0]) && Number.isFinite(s.active[1]) && s.active[1] > 0) {
         power.kind = s.active[0]; power.time = Math.min(POWER_TIME, s.active[1]);
     }
     if (s.medals && typeof s.medals === 'object') {

@@ -40,6 +40,11 @@ function overlapDepth(x, z, r, feet = 0) {
     }
     return depth;
 }
+// Kayıttan (localStorage) gelen bir adın tabloda GERÇEKTEN tanımlı olup olmadığı. Düz obj[k] yetmez:
+// "__proto__", "constructor" gibi adlar her nesnede var sayılır; bozuk ya da elle değiştirilmiş bir
+// kayıt bunlarla oyunu çökertebilir ya da bütün nesnelerin ortak atasına değer yazdırabilirdi.
+const own = (obj, k) => typeof k === 'string' && Object.prototype.hasOwnProperty.call(obj, k);
+
 function collides(x, z, r, feet = 0) { return overlapDepth(x, z, r, feet) > 0; }
 // Başın üstündeki en alçak engelin alt yüzeyi (kemer, çatı, yüzen kiriş); yoksa Infinity.
 // Oyuncu boyu overlapDepth'teki gibi 2 birim sayılır.
