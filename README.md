@@ -176,6 +176,7 @@ js/
   shop.js         Mağaza
   settings.js     Ayarlar ekranı
   help.js         Yardım ekranı (konu konu oyun rehberi)
+  sync.js         Aynı oyuncu birden çok sekmede açıkken kayıtları eşitleme
   main.js         Başlatma
 ```
 
@@ -205,4 +206,4 @@ python3 -m http.server 8000
 
 ## Kayıtlar
 
-Altın, yükseltmeler, silahlar, skinler, ayarlar, rekorlar ve başarımlar tarayıcının `localStorage` alanında, oyuncu başına ayrı anahtarlarla (`fps_save_v2::<profil>` gibi) saklanır. Başka bir tarayıcıya veya cihaza taşınmaz. Altın ve satın alınanlar anında kaydedilir; tarayıcı ya da sekme oyunun ortasında kapatılsa bile o elin skoru ve dalgası rekorlara yazılır. v1.1'den kalan kayıt ilk açılışta "Oyuncu 1" profiline taşınır.
+Altın, yükseltmeler, silahlar, skinler, ayarlar, rekorlar ve başarımlar tarayıcının `localStorage` alanında, oyuncu başına ayrı anahtarlarla (`fps_save_v2::<profil>` gibi) saklanır. Başka bir tarayıcıya veya cihaza taşınmaz. Altın ve satın alınanlar anında kaydedilir; tarayıcı ya da sekme oyunun ortasında kapatılsa bile o elin skoru ve dalgası rekorlara yazılır. Aynı oyuncu iki sekmede açıksa kayıtlar sekmeler arasında eşitlenir: bir sekmede alınan silah ya da kırılan rekor öbür sekme kapanırken silinmez, başarım ödülü iki kez verilmez. v1.1'den kalan kayıt ilk açılışta "Oyuncu 1" profiline taşınır.

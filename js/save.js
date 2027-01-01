@@ -67,17 +67,20 @@ function writeSave(s) {
     sSet(SAVE_KEY, JSON.stringify({ d: data, h: hashStr(SAVE_SALT + data) }));
 }
 
+// Kayıt metnini çözer; değiştirilmiş veya bozuk kayıtta null döner
+function parseSave(raw) {
+    try {
+        const wrap = JSON.parse(raw);
+        if (wrap && typeof wrap.d === 'string' && wrap.h === hashStr(SAVE_SALT + wrap.d)) {
+            return sanitizeSave(JSON.parse(wrap.d));
+        }
+    } catch (e) { /* bozuk kayıt */ }
+    return null;
+}
+
 function loadSave() {
     const raw = sGet(SAVE_KEY);
-    if (raw) {
-        try {
-            const wrap = JSON.parse(raw);
-            if (wrap && typeof wrap.d === 'string' && wrap.h === hashStr(SAVE_SALT + wrap.d)) {
-                return sanitizeSave(JSON.parse(wrap.d));
-            }
-        } catch (e) { /* bozuk kayıt → varsayılan */ }
-        return defaultSave(); // değiştirilmiş veya bozuk kayıt
-    }
+    if (raw) return parseSave(raw) || defaultSave();   // değiştirilmiş veya bozuk kayıt → varsayılan
     // Eski sürümden (val_* anahtarları) tek seferlik taşıma
     if (sGet('val_gold') !== null) {
         let skins = null;
